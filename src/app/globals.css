@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/*  فونت‌های داخلی (Self-hosted) — وزیرمتن برای فارسی، Cinzel برای لاتین */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/Cinzel-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/Cinzel-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-vazir);
+  --font-mono: var(--font-vazir);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* رنگ‌های اختصاصی برند گندم */
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-cream: var(--cream);
+  --color-espresso: var(--espresso);
+  --color-warmblack: var(--warmblack);
+}
+
+/* پالت Vintage Luxury: مشکی گرم، قهوه‌ای تیره، طلایی مات، کرم */
+:root {
+  --radius: 0.75rem;
+
+  --warmblack: #13100c;
+  --espresso: #221812;
+  --gold: #c8a06a;
+  --gold-soft: #ddc39a;
+  --gold-deep: #9c7a46;
+  --cream: #f1e7d6;
+
+  --background: #13100c;
+  --foreground: #f1e7d6;
+  --card: #1d1610;
+  --card-foreground: #f1e7d6;
+  --popover: #1d1610;
+  --popover-foreground: #f1e7d6;
+  --primary: #c8a06a;
+  --primary-foreground: #17110b;
+  --secondary: #2a1f16;
+  --secondary-foreground: #f1e7d6;
+  --muted: #241b13;
+  --muted-foreground: #b3a18a;
+  --accent: #c8a06a;
+  --accent-foreground: #17110b;
+  --destructive: #b3543c;
+  --destructive-foreground: #f1e7d6;
+  --border: rgba(200, 160, 106, 0.16);
+  --input: rgba(200, 160, 106, 0.22);
+  --ring: #c8a06a;
+  --chart-1: #c8a06a;
+  --chart-2: #9c7a46;
+  --chart-3: #6b4f2e;
+  --chart-4: #ddc39a;
+  --chart-5: #4a3620;
+  --sidebar: #1d1610;
+  --sidebar-foreground: #f1e7d6;
+  --sidebar-primary: #c8a06a;
+  --sidebar-primary-foreground: #17110b;
+  --sidebar-accent: #2a1f16;
+  --sidebar-accent-foreground: #f1e7d6;
+  --sidebar-border: rgba(200, 160, 106, 0.16);
+  --sidebar-ring: #c8a06a;
+}
+
+.dark {
+  --background: #13100c;
+  --foreground: #f1e7d6;
+  --card: #1d1610;
+  --card-foreground: #f1e7d6;
+  --popover: #1d1610;
+  --popover-foreground: #f1e7d6;
+  --primary: #c8a06a;
+  --primary-foreground: #17110b;
+  --secondary: #2a1f16;
+  --secondary-foreground: #f1e7d6;
+  --muted: #241b13;
+  --muted-foreground: #b3a18a;
+  --accent: #c8a06a;
+  --accent-foreground: #17110b;
+  --destructive: #b3543c;
+  --destructive-foreground: #f1e7d6;
+  --border: rgba(200, 160, 106, 0.16);
+  --input: rgba(200, 160, 106, 0.22);
+  --ring: #c8a06a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+  ::selection {
+    background: rgba(200, 160, 106, 0.35);
+    color: #fff8ec;
+  }
+}
+
+/* فونت نمایشی انگلیسی برند */
+.font-brand-en {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+/* جدایش‌های تزئینی طلایی */
+.gold-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 3rem;
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(200, 160, 106, 0.55),
+    transparent
+  );
+}
+
+/* انیمیشن زوم بسیار آرام تصویر هیرو */
+@keyframes kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* فلش اسکرول */
+@keyframes drift-down {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+.animate-drift-down {
+  animation: drift-down 2.2s ease-in-out infinite;
+}
+
+/* اسکرول‌بار تمیز و متناسب با برند */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #171009;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a3a26;
+  border-radius: 999px;
+  border: 2px solid #171009;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9c7a46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-kenburns,
+  .animate-drift-down {
+    animation: none;
+  }
+}
